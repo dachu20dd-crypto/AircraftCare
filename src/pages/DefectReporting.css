@@ -1,0 +1,524 @@
+
+/* ================= DEFECT REPORTING PAGE ================= */
+
+.defect-page {
+  padding: 28px;
+  background: #f3f7fc;
+  min-height: 100vh;
+  color: #1e293b;
+  box-sizing: border-box;
+}
+
+.defect-page * {
+  box-sizing: border-box;
+}
+
+/* ================= HERO BANNER ================= */
+
+.defect-hero {
+  background: linear-gradient(120deg, #102c54, #1765a5, #1686bd);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 26px;
+  box-shadow: 0 8px 24px rgba(20, 60, 110, 0.15);
+}
+
+.defect-hero-overlay {
+  padding: 36px 40px;
+  color: #ffffff;
+}
+
+.defect-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #b9dcff;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.defect-hero h1 {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.defect-hero p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e0efff;
+  max-width: 650px;
+  margin: 0;
+}
+
+.hero-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 11px 17px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hero-warning span {
+  color: #ffd166;
+  font-size: 19px;
+}
+
+/* ================= STATISTICS ================= */
+
+.defect-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.defect-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #e5edf6;
+  box-shadow: 0 4px 14px rgba(30, 60, 100, 0.05);
+  min-width: 0;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.stat-icon.blue {
+  background: #e3f0ff;
+  color: #2174cc;
+}
+
+.stat-icon.orange {
+  background: #fff1dc;
+  color: #d98212;
+}
+
+.stat-icon.red {
+  background: #ffe5e5;
+  color: #d93636;
+}
+
+.stat-icon.green {
+  background: #e0f8e9;
+  color: #1c9b59;
+}
+
+.defect-stat p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #718096;
+  font-weight: 600;
+}
+
+.defect-stat h2 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  color: #1b2c44;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.defect-content {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.6fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.defect-form-card,
+.defect-table-card {
+  background: #ffffff;
+  border: 1px solid #e5edf6;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 18px rgba(30, 60, 100, 0.05);
+  min-width: 0;
+}
+
+/* ================= SECTION HEADINGS ================= */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.section-kicker {
+  display: block;
+  color: #2b7ac1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  margin-bottom: 9px;
+}
+
+.section-heading h2 {
+  margin: 0 0 8px;
+  color: #183250;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  margin: 0;
+  font-size: 13px;
+  color: #7b8ba0;
+  line-height: 1.5;
+}
+
+.heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #fff1e4;
+  color: #dc7a16;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.records-count {
+  background: #e9f3ff;
+  color: #2469ac;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 9px 13px;
+  border-radius: 20px;
+}
+
+/* ================= FORM ================= */
+
+.defect-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.defect-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #344b65;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 0;
+}
+
+.defect-form input,
+.defect-form select,
+.defect-form textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d6e1ed;
+  border-radius: 9px;
+  background: #fbfdff;
+  color: #243b53;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.defect-form input,
+.defect-form select {
+  min-height: 45px;
+}
+
+.defect-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.defect-form input:focus,
+.defect-form select:focus,
+.defect-form textarea:focus {
+  border-color: #3287d0;
+  box-shadow: 0 0 0 3px rgba(50, 135, 208, 0.12);
+}
+
+.defect-form input::placeholder,
+.defect-form textarea::placeholder {
+  color: #a1afbf;
+}
+
+.severity-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 13px;
+  border-radius: 9px;
+  background: #fff8e8;
+  color: #90621a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.severity-note span {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.defect-submit {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #1768b0, #2589d0);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.defect-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(35, 120, 190, 0.22);
+}
+
+/* ================= SEARCH ================= */
+
+.defect-search {
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #d8e3ef;
+  border-radius: 10px;
+  background: #f9fbfe;
+  font-size: 14px;
+  color: #263d56;
+  outline: none;
+}
+
+.defect-search:focus {
+  border-color: #3287d0;
+  box-shadow: 0 0 0 3px rgba(50, 135, 208, 0.1);
+}
+
+/* ================= TABLE ================= */
+
+.defect-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e7edf4;
+  border-radius: 11px;
+}
+
+.defect-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.defect-table thead {
+  background: #f0f5fb;
+}
+
+.defect-table th {
+  padding: 15px 13px;
+  text-align: left;
+  color: #526981;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.defect-table td {
+  padding: 16px 13px;
+  border-top: 1px solid #edf2f7;
+  color: #42566d;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.defect-table tbody tr:hover {
+  background: #f9fcff;
+}
+
+.aircraft-cell {
+  color: #226eaf !important;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.defect-table td strong {
+  display: block;
+  color: #263e58;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.defect-table td small {
+  display: block;
+  max-width: 240px;
+  color: #8291a3;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ================= SEVERITY BADGES ================= */
+
+.severity-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.severity-badge.low {
+  background: #e3f5e9;
+  color: #25824a;
+}
+
+.severity-badge.medium {
+  background: #fff4d8;
+  color: #a66d0d;
+}
+
+.severity-badge.high {
+  background: #ffe8d8;
+  color: #c65d1c;
+}
+
+.severity-badge.critical {
+  background: #ffe1e4;
+  color: #c42b40;
+}
+
+/* ================= STATUS SELECT ================= */
+
+.defect-status {
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  outline: none;
+}
+
+.defect-status.open {
+  background: #fff1dc;
+  color: #b87912;
+  border-color: #f5dfb6;
+}
+
+.defect-status.resolved {
+  background: #e2f7e9;
+  color: #21874c;
+  border-color: #c8ebd5;
+}
+
+/* ================= DELETE BUTTON ================= */
+
+.defect-delete {
+  padding: 8px 12px;
+  border: 1px solid #ffd1d6;
+  border-radius: 7px;
+  background: #fff0f2;
+  color: #c63549;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.defect-delete:hover {
+  background: #ffe0e5;
+}
+
+.empty-defects {
+  padding: 35px !important;
+  text-align: center;
+  color: #8291a3 !important;
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 1200px) {
+  .defect-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .defect-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .defect-page {
+    padding: 16px;
+  }
+
+  .defect-hero-overlay {
+    padding: 25px;
+  }
+
+  .defect-hero h1 {
+    font-size: 24px;
+  }
+
+  .defect-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .defect-form-card,
+  .defect-table-card {
+    padding: 20px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 480px) {
+  .defect-hero h1 {
+    font-size: 21px;
+  }
+
+  .defect-hero p {
+    font-size: 13px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+  }
+
+  .defect-stat {
+    padding: 17px;
+  }
+}

@@ -1,0 +1,426 @@
+
+.sunset-login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background: #171717;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* LEFT AIRCRAFT BACKGROUND */
+
+.sunset-login-image {
+  position: relative;
+  min-height: 100vh;
+  padding: 42px 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: white;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(18, 17, 19, 0.85),
+      rgba(18, 17, 19, 0.25)
+    ),
+    url("/aircraft-sunset.png") center / cover no-repeat;
+}
+
+.sunset-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(15, 15, 15, 0.85),
+    transparent 65%
+  );
+}
+
+.sunset-brand,
+.sunset-hero-content,
+.sunset-image-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.sunset-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sunset-brand-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d4af62;
+  border-radius: 14px;
+  color: #d4af62;
+  font-size: 28px;
+  background: rgba(23, 23, 23, 0.55);
+}
+
+.sunset-brand h1 {
+  color: #f5f1e8;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.sunset-brand span {
+  display: block;
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #e6b58b;
+}
+
+.sunset-hero-content {
+  max-width: 570px;
+  margin-bottom: 30px;
+}
+
+.sunset-eyebrow {
+  color: #e6b58b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.sunset-hero-content h2 {
+  margin: 20px 0;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.1;
+  color: #fffaf1;
+}
+
+.sunset-hero-content p {
+  max-width: 460px;
+  color: #e8dfd4;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.sunset-feature {
+  margin-top: 17px;
+  color: #f5f1e8;
+  font-size: 13px;
+}
+
+.sunset-feature span {
+  color: #d4af62;
+  margin-right: 12px;
+}
+
+.sunset-image-footer {
+  font-size: 11px;
+  color: #d6c5b3;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.sunset-login-side {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  background:
+    radial-gradient(
+      circle at 80% 10%,
+      rgba(212, 175, 98, 0.12),
+      transparent 35%
+    ),
+    #171717;
+}
+
+.sunset-login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 45px 38px;
+  background: rgba(43, 39, 34, 0.88);
+  border: 1px solid rgba(212, 175, 98, 0.35);
+  border-radius: 22px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+}
+
+.sunset-mobile-logo {
+  display: none;
+  color: #d4af62;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.sunset-login-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  color: #171717;
+  background: linear-gradient(135deg, #f1d9a0, #c49a42);
+  border-radius: 16px;
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+
+.sunset-welcome-label {
+  color: #d4af62;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.sunset-login-card h2 {
+  color: #fffaf1;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.sunset-login-description {
+  color: #c4b8a8;
+  font-size: 13px;
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+.sunset-login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.sunset-login-card label {
+  color: #f1e5d3;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.sunset-input-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #625442;
+  background: #211f1d;
+  border-radius: 10px;
+  padding: 0 14px;
+  margin-bottom: 23px;
+  transition: 0.2s;
+}
+
+.sunset-input-group:focus-within {
+  border-color: #d4af62;
+  box-shadow: 0 0 0 3px rgba(212, 175, 98, 0.12);
+}
+
+.sunset-input-group > span {
+  color: #d4af62;
+  font-size: 18px;
+}
+
+.sunset-input-group input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 0;
+  color: #fffaf1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.sunset-input-group input::placeholder {
+  color: #968b7c;
+}
+
+.sunset-password-toggle {
+  border: none;
+  background: transparent;
+  color: #d4af62;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sunset-signin-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e6c47b, #b88b36);
+  color: #171717;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.sunset-signin-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 175, 98, 0.25);
+}
+
+.sunset-signin-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sunset-login-error {
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #a94a45;
+  border-radius: 8px;
+  background: rgba(169, 74, 69, 0.15);
+  color: #ffaaa4;
+  font-size: 12px;
+}
+
+.sunset-security-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  color: #b9ad9d;
+  font-size: 11px;
+  margin-top: 27px;
+}
+
+.sunset-login-bottom {
+  border-top: 1px solid rgba(212, 175, 98, 0.2);
+  margin-top: 30px;
+  padding-top: 20px;
+  text-align: center;
+  color: #a99a86;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 900px) {
+  .sunset-login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .sunset-login-image {
+    min-height: 340px;
+    padding: 25px;
+  }
+
+  .sunset-hero-content {
+    margin-top: 80px;
+  }
+
+  .sunset-hero-content h2 {
+    font-size: 38px;
+  }
+
+  .sunset-image-footer {
+    display: none;
+  }
+
+  .sunset-login-side {
+    min-height: auto;
+    padding: 35px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sunset-login-card {
+    padding: 30px 22px;
+  }
+
+  .sunset-login-card h2 {
+    font-size: 27px;
+  }
+
+  .sunset-login-image {
+    min-height: 300px;
+  }
+
+  .sunset-hero-content h2 {
+    font-size: 32px;
+  }
+}
+/* Fix browser autofill colours */
+.sunset-login-page input:-webkit-autofill,
+.sunset-login-page input:-webkit-autofill:hover,
+.sunset-login-page input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #FFF1E8 !important;
+  -webkit-box-shadow: 0 0 0 1000px #302D28 inset !important;
+  caret-color: #FFF1E8;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* MOBILE LOGIN SCREEN FIX */
+
+@media (max-width: 768px) {
+  .sunset-login-page {
+    width: 100%;
+    min-height: 100dvh;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  .sunset-login-left {
+    width: 100%;
+    min-height: 280px;
+    height: auto;
+    padding: 28px 22px;
+    background-position: center;
+  }
+
+  .sunset-login-right {
+    width: 100%;
+    min-height: auto;
+    padding: 28px 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .sunset-login-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 26px 20px;
+    box-sizing: border-box;
+  }
+
+  .sunset-login-card input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sunset-login-card button[type="submit"] {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .sunset-login-left {
+    min-height: 250px;
+    padding: 22px 18px;
+  }
+
+  .sunset-login-right {
+    padding: 20px 14px;
+  }
+
+  .sunset-login-card {
+    padding: 22px 16px;
+  }
+}

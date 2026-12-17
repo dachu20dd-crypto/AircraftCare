@@ -1,0 +1,1064 @@
+
+/* =========================================
+   AIRCRAFTCARE - SUNSET GOLD THEME
+   One consistent theme for all 8 modules
+========================================= */
+
+:root {
+  --ac-bg: #171717;
+  --ac-sidebar: #111111;
+  --ac-panel: #242321;
+  --ac-panel-light: #302D28;
+  --ac-gold: #E0BB70;
+  --ac-gold-dark: #B98E43;
+  --ac-coral: #FF9878;
+  --ac-text: #F8EBDD;
+  --ac-muted: #C4B5A3;
+  --ac-border: #554832;
+  --ac-green: #48D597;
+  --ac-amber: #FFC46B;
+  --ac-red: #FF7777;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--ac-bg);
+}
+
+body {
+  color: var(--ac-text);
+}
+
+/* Main layout */
+.app-layout,
+.main-content,
+.page-content,
+.page-container,
+.premium-dashboard,
+.maintenance-page {
+  background: var(--ac-bg) !important;
+  color: var(--ac-text) !important;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--ac-sidebar) !important;
+  color: var(--ac-text) !important;
+  border-right: 1px solid var(--ac-border) !important;
+}
+
+.brand h2,
+.brand p {
+  color: var(--ac-text) !important;
+}
+
+.brand-icon,
+.logo-icon {
+  background: var(--ac-gold) !important;
+  color: var(--ac-bg) !important;
+}
+
+.menu-label {
+  color: var(--ac-gold) !important;
+}
+
+.menu-item {
+  color: var(--ac-muted) !important;
+}
+
+.menu-item:hover,
+.menu-item.active,
+.sidebar nav a.menu-item.active {
+  background: linear-gradient(
+    110deg,
+    var(--ac-gold),
+    var(--ac-gold-dark)
+  ) !important;
+  color: var(--ac-bg) !important;
+  box-shadow: 0 4px 14px rgba(224, 187, 112, 0.15);
+}
+
+.menu-item.active span {
+  color: var(--ac-bg) !important;
+}
+
+.sidebar-footer {
+  color: var(--ac-muted) !important;
+}
+
+/* Topbar */
+.topbar {
+  background: #202020 !important;
+  color: var(--ac-text) !important;
+  border-bottom: 1px solid var(--ac-border) !important;
+}
+
+.topbar h2,
+.topbar p,
+.user-profile strong,
+.user-profile p {
+  color: var(--ac-text) !important;
+}
+
+.avatar {
+  background: #493D28 !important;
+  color: var(--ac-gold) !important;
+}
+
+/* Headings and descriptions */
+.page-heading h1,
+.page-heading h2,
+.page-heading h3,
+.dashboard-heading h2,
+.maintenance-section-heading h2,
+.maintenance-records-heading h2,
+.section-heading h2,
+.panel-heading h3,
+.content-card h2,
+.page-container h1,
+.page-container h2,
+.page-container h3 {
+  color: var(--ac-text) !important;
+}
+
+.page-heading p,
+.dashboard-heading p,
+.maintenance-section-heading p,
+.maintenance-records-heading p,
+.section-heading p,
+.dashboard-stat-card p,
+.panel-heading p {
+  color: var(--ac-muted) !important;
+}
+
+.dashboard-section-label,
+.section-kicker,
+.hero-label,
+.maintenance-eyebrow {
+  color: var(--ac-gold) !important;
+}
+
+/* Hero sections */
+.flight-hero,
+.maintenance-hero,
+.aircraft-hero,
+.defect-hero,
+.dashboard-hero,
+.hero-card {
+  background-color: var(--ac-panel) !important;
+  border: 1px solid var(--ac-border) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.flight-hero {
+  background-image: linear-gradient(
+    110deg,
+    rgba(23, 23, 23, 0.97),
+    rgba(41, 39, 37, 0.78),
+    rgba(85, 65, 39, 0.55)
+  ) !important;
+}
+
+.flight-overlay h1,
+.flight-overlay p,
+.maintenance-hero h1,
+.maintenance-hero p,
+.aircraft-hero h1,
+.aircraft-hero p,
+.defect-hero h1,
+.defect-hero p {
+  color: var(--ac-text) !important;
+}
+
+/* All dashboard and module cards */
+.stat-card,
+.content-card,
+.welcome-card,
+.dashboard-stat-card,
+.dashboard-panel,
+.maintenance-stat,
+.maintenance-form-card,
+.maintenance-records-card,
+.defect-stat,
+.defect-form-card,
+.defect-table-card,
+.aircraft-form-card,
+.aircraft-total-card,
+.card,
+.form-card,
+.table-card,
+.aircraft-card,
+.component-card,
+.inspection-card,
+.readiness-card,
+.audit-card {
+  background: var(--ac-panel) !important;
+  color: var(--ac-text) !important;
+  border: 1px solid var(--ac-border) !important;
+  box-shadow: 0 7px 22px rgba(0, 0, 0, 0.2) !important;
+}
+
+.stat-card h2,
+.dashboard-stat-card h2,
+.maintenance-stat h2,
+.defect-stat h2,
+.dashboard-panel h2,
+.dashboard-panel h3,
+.content-card h2,
+.content-card h3,
+.welcome-card h2 {
+  color: var(--ac-text) !important;
+}
+
+.stat-card p,
+.stat-card span,
+.dashboard-stat-card p,
+.maintenance-stat p,
+.defect-stat p,
+.welcome-card p {
+  color: var(--ac-muted) !important;
+}
+
+/* Gold accents */
+.stat-blue h2,
+.stat-blue .stat-icon,
+.blue-line,
+.panel-icon,
+.maintenance-heading-icon,
+.heading-icon {
+  color: var(--ac-gold) !important;
+}
+
+.stat-blue .stat-icon,
+.panel-icon,
+.maintenance-heading-icon,
+.heading-icon {
+  background: #493D28 !important;
+}
+
+.blue-line {
+  background: var(--ac-gold) !important;
+}
+
+/* Forms */
+input,
+select,
+textarea,
+.search-input,
+.maintenance-search,
+.defect-search,
+.aircraft-form input,
+.maintenance-form input,
+.maintenance-form select,
+.maintenance-form textarea,
+.defect-form input,
+.defect-form select,
+.defect-form textarea {
+  background: var(--ac-panel-light) !important;
+  color: var(--ac-text) !important;
+  border: 1px solid var(--ac-border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #B7A895 !important;
+}
+
+label,
+.aircraft-form label,
+.maintenance-form label,
+.defect-form label {
+  color: var(--ac-muted) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ac-gold) !important;
+  box-shadow: 0 0 0 3px rgba(224, 187, 112, 0.15) !important;
+  outline: none;
+}
+
+/* Buttons */
+.primary-button,
+.primary-btn,
+.btn-primary,
+.maintenance-submit,
+.aircraft-register-btn,
+.defect-submit,
+button[type="submit"] {
+  background: linear-gradient(
+    110deg,
+    var(--ac-gold),
+    var(--ac-gold-dark)
+  ) !important;
+  color: #171717 !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.primary-button:hover,
+.primary-btn:hover,
+.btn-primary:hover,
+.maintenance-submit:hover,
+.aircraft-register-btn:hover,
+.defect-submit:hover,
+button[type="submit"]:hover {
+  background: #F0D08D !important;
+}
+
+/* Tables */
+table,
+.maintenance-table,
+.defect-table,
+.audit-table {
+  background: var(--ac-panel) !important;
+  color: var(--ac-text) !important;
+}
+
+thead,
+thead tr,
+th,
+.maintenance-table thead,
+.maintenance-table th,
+.defect-table th,
+.audit-table th {
+  background: #393126 !important;
+  color: var(--ac-gold) !important;
+}
+
+tbody tr,
+tbody tr:nth-child(even),
+tbody tr:nth-child(odd) {
+  background: var(--ac-panel) !important;
+}
+
+td,
+.maintenance-table td,
+.defect-table td,
+.audit-table td {
+  background: transparent !important;
+  color: var(--ac-text) !important;
+  border-bottom: 1px solid var(--ac-border) !important;
+}
+
+tbody tr:hover {
+  background: #393126 !important;
+}
+
+td a,
+td strong,
+.maintenance-aircraft-code,
+.aircraft-cell {
+  color: var(--ac-gold) !important;
+}
+
+/* Search and table containers */
+.table-wrapper,
+.table-heading,
+.defect-table-wrap,
+.maintenance-table-wrapper,
+.audit-table-wrapper {
+  background: transparent !important;
+}
+
+/* Safety statuses: retain distinct meanings */
+.stat-green h2,
+.green-text {
+  color: var(--ac-green) !important;
+}
+
+.stat-orange h2 {
+  color: var(--ac-amber) !important;
+}
+
+.stat-red h2,
+.red-text {
+  color: var(--ac-red) !important;
+}
+
+.status-badge.active,
+.status-badge.ready,
+.severity-badge.low,
+.wo-completed,
+.audit-status.completed {
+  background: #174B38 !important;
+  color: #75E5B3 !important;
+}
+
+.status-badge.warning,
+.severity-badge.medium,
+.wo-open {
+  background: #59421C !important;
+  color: #FFD27A !important;
+}
+
+.status-badge.expired,
+.status-badge.critical,
+.severity-badge.critical,
+.wo-overdue {
+  background: #592727 !important;
+  color: #FF9999 !important;
+}
+
+.severity-badge.high {
+  background: #63351F !important;
+  color: #FFB18D !important;
+}
+
+.wo-progress {
+  background: #493D28 !important;
+  color: var(--ac-gold) !important;
+}
+
+.wo-approved {
+  background: #174B38 !important;
+  color: #75E5B3 !important;
+}
+
+/* Status labels and notices */
+.system-label,
+.maintenance-live {
+  background: #174B38 !important;
+  color: #75E5B3 !important;
+}
+
+.severity-note {
+  background: #493D28 !important;
+  border-color: var(--ac-gold) !important;
+  color: var(--ac-amber) !important;
+}
+
+/* Delete actions remain visibly red */
+.delete-button,
+.maintenance-delete,
+.defect-delete {
+  background: #592727 !important;
+  color: #FF9999 !important;
+  border: 1px solid #854444 !important;
+}
+
+/* Footer */
+footer,
+.audit-footer {
+  color: var(--ac-muted) !important;
+  border-color: var(--ac-border) !important;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .page-content,
+  .page-container {
+    padding: 20px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-content,
+  .page-container {
+    padding: 14px !important;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .page-heading,
+  .dashboard-heading {
+    flex-wrap: wrap;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sidebar nav {
+    overflow-x: auto;
+  }
+}
+
+/* ===================================
+   FLIGHT READINESS - DARK THEME
+=================================== */
+
+.readiness-page {
+  background: #171717 !important;
+  color: #F8EBDD !important;
+}
+
+.readiness-header {
+  background: linear-gradient(115deg, #242321, #493D28) !important;
+  border: 1px solid #80683D !important;
+  color: #F8EBDD !important;
+}
+
+.readiness-header h1,
+.readiness-header p,
+.readiness-header strong {
+  color: #F8EBDD !important;
+}
+
+.readiness-eyebrow {
+  color: #E0BB70 !important;
+}
+
+.readiness-header-badge {
+  background: #493D28 !important;
+  color: #E0BB70 !important;
+}
+
+.readiness-stat-card,
+.readiness-section {
+  background: #242321 !important;
+  color: #F8EBDD !important;
+  border: 1px solid #554832 !important;
+  box-shadow: 0 7px 20px rgba(0,0,0,.2) !important;
+}
+
+.readiness-stat-card span,
+.readiness-stat-card p,
+.readiness-section-heading p {
+  color: #C4B5A3 !important;
+}
+
+.readiness-stat-card h2 {
+  color: #E0BB70 !important;
+}
+
+.readiness-stat-card.ready-card h2 {
+  color: #48D597 !important;
+}
+
+.readiness-stat-card.maintenance-card h2 {
+  color: #FFC46B !important;
+}
+
+.readiness-stat-card.notready-card h2 {
+  color: #FF7777 !important;
+}
+
+.readiness-section-heading h2 {
+  color: #F8EBDD !important;
+}
+
+.readiness-live-label {
+  color: #48D597 !important;
+}
+
+.readiness-table-wrapper {
+  background: #242321 !important;
+  overflow-x: auto;
+}
+
+.readiness-table {
+  background: #242321 !important;
+}
+
+.readiness-table th {
+  background: #393126 !important;
+  color: #E0BB70 !important;
+}
+
+.readiness-table td {
+  background: #242321 !important;
+  color: #F8EBDD !important;
+  border-bottom: 1px solid #554832 !important;
+}
+
+.readiness-table td strong {
+  color: #E0BB70 !important;
+}
+
+.readiness-table td small {
+  color: #C4B5A3 !important;
+}
+
+.readiness-defect-count {
+  background: #493D28 !important;
+  color: #E0BB70 !important;
+}
+
+/* ===================================
+   AUDIT & REPORTS - DARK THEME
+=================================== */
+
+.audit-page {
+  background: #171717 !important;
+  color: #F8EBDD !important;
+}
+
+.audit-header {
+  background: linear-gradient(115deg, #242321, #493D28) !important;
+  border: 1px solid #80683D !important;
+  color: #F8EBDD !important;
+}
+
+.audit-header h1,
+.audit-header p {
+  color: #F8EBDD !important;
+}
+
+.audit-eyebrow {
+  color: #E0BB70 !important;
+}
+
+.audit-export-btn {
+  background: linear-gradient(110deg, #E0BB70, #B98E43) !important;
+  color: #171717 !important;
+}
+
+.audit-report-info,
+.audit-section {
+  background: #242321 !important;
+  color: #F8EBDD !important;
+  border: 1px solid #554832 !important;
+  box-shadow: 0 7px 20px rgba(0,0,0,.2) !important;
+}
+
+.audit-report-info span {
+  color: #C4B5A3 !important;
+}
+
+.audit-report-info strong {
+  color: #F8EBDD !important;
+}
+
+.audit-section-heading h2 {
+  color: #F8EBDD !important;
+}
+
+.audit-section-heading p {
+  color: #C4B5A3 !important;
+}
+
+.audit-stat-card {
+  background: #302D28 !important;
+  color: #F8EBDD !important;
+  border: 1px solid #554832 !important;
+  box-shadow: none !important;
+}
+
+.audit-stat-card span,
+.audit-stat-card small {
+  color: #C4B5A3 !important;
+}
+
+.audit-stat-card h2 {
+  color: #E0BB70 !important;
+}
+
+.audit-stat-card h2.audit-green,
+.audit-green {
+  color: #48D597 !important;
+}
+
+.audit-stat-card h2.audit-orange,
+.audit-orange {
+  color: #FFC46B !important;
+}
+
+.audit-stat-card h2.audit-red,
+.audit-red {
+  color: #FF7777 !important;
+}
+
+/* Responsive tables */
+@media (max-width: 700px) {
+  .readiness-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .readiness-table {
+    min-width: 850px;
+  }
+
+  .readiness-stats,
+  .audit-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .readiness-stats,
+  .audit-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   INSPECTION & APPROVAL
+========================================= */
+
+.inspection-page {
+  background: #171717 !important;
+  color: #FFF1E8 !important;
+}
+
+.inspection-header {
+  background: linear-gradient(120deg, #29251E, #514027) !important;
+  border: 1px solid #80683D !important;
+}
+
+.inspection-header h1,
+.inspection-header p {
+  color: #FFF1E8 !important;
+}
+
+.inspection-eyebrow {
+  color: #D4AF62 !important;
+}
+
+.inspection-header-badge {
+  background: #493D28 !important;
+  color: #D4AF62 !important;
+  border: 1px solid #80683D !important;
+}
+
+.inspection-stat-card,
+.inspection-form-card,
+.inspection-order-preview {
+  background: #242321 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #554832 !important;
+}
+
+.inspection-stat-card span,
+.inspection-stat-card p,
+.inspection-section-heading p {
+  color: #C4B5A3 !important;
+}
+
+.inspection-stat-card h2 {
+  color: #D4AF62 !important;
+}
+
+.inspection-section-heading h2,
+.inspection-order-preview h3 {
+  color: #FFF1E8 !important;
+}
+
+.inspection-field label {
+  color: #E0BB70 !important;
+}
+
+.inspection-field input,
+.inspection-field select,
+.inspection-field textarea {
+  background: #302D28 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #80683D !important;
+}
+
+
+/* =========================================
+   DEFECT & INCIDENT REPORTING
+========================================= */
+
+.defect-page {
+  background: #171717 !important;
+  color: #FFF1E8 !important;
+}
+
+.defect-hero {
+  background: linear-gradient(120deg, #29251E, #514027) !important;
+  border: 1px solid #80683D !important;
+}
+
+.defect-hero-overlay {
+  background: transparent !important;
+}
+
+.defect-hero h1,
+.defect-hero p {
+  color: #FFF1E8 !important;
+}
+
+.defect-eyebrow,
+.section-kicker {
+  color: #D4AF62 !important;
+}
+
+.hero-warning {
+  background: #493D28 !important;
+  color: #FFC46B !important;
+  border: 1px solid #80683D !important;
+}
+
+.defect-stat,
+.defect-form-card,
+.defect-content section {
+  background: #242321 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #554832 !important;
+}
+
+.defect-stat p {
+  color: #C4B5A3 !important;
+}
+
+.defect-stat h2 {
+  color: #D4AF62 !important;
+}
+
+.section-heading h2 {
+  color: #FFF1E8 !important;
+}
+
+
+/* =========================================
+   FLIGHT READINESS - BOTTOM LEGEND
+========================================= */
+
+.readiness-legend {
+  background: #242321 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #554832 !important;
+}
+
+.readiness-legend h3 {
+  color: #D4AF62 !important;
+}
+
+.readiness-legend p {
+  color: #C4B5A3 !important;
+}
+
+
+/* =========================================
+   PAGE BACKGROUND SAFETY OVERRIDE
+========================================= */
+
+.inspection-page,
+.defect-page,
+.readiness-page {
+  color-scheme: dark;
+}
+
+/* FINAL FIX - REMAINING WHITE PANELS */
+
+/* Component Life Tracking */
+.component-page {
+  background: #171717 !important;
+  color: #FFF1E8 !important;
+}
+
+.component-heading h1,
+.component-heading p {
+  color: #FFF1E8 !important;
+}
+
+.component-card {
+  background: #242321 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #554832 !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.25) !important;
+}
+
+.component-card h2,
+.component-card label {
+  color: #E0BB70 !important;
+}
+
+.component-card input,
+.component-card select,
+.component-card textarea {
+  background: #302D28 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #80683D !important;
+}
+
+.component-table {
+  background: #242321 !important;
+  color: #FFF1E8 !important;
+}
+
+.component-table td {
+  color: #FFF1E8 !important;
+  background: #242321 !important;
+}
+
+/* Inspection - both white cards */
+.inspection-form-card,
+.inspection-table-card {
+  background: #242321 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #554832 !important;
+}
+
+.inspection-table-card h2,
+.inspection-table-card h3,
+.inspection-form-card h2 {
+  color: #E0BB70 !important;
+}
+
+.inspection-table-card p,
+.inspection-form-card p {
+  color: #C4B5A3 !important;
+}
+
+/* Inspection records table */
+.inspection-table-card table {
+  background: #242321 !important;
+}
+
+.inspection-table-card td {
+  background: #242321 !important;
+  color: #FFF1E8 !important;
+}
+
+.inspection-table-card th {
+  background: #38332B !important;
+  color: #E0BB70 !important;
+}
+
+/* Flight readiness classification */
+.readiness-legend {
+  background: #242321 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #554832 !important;
+}
+
+.readiness-legend h3 {
+  color: #E0BB70 !important;
+}
+
+.readiness-legend p {
+  color: #C4B5A3 !important;
+}
+
+/* DASHBOARD - ALERT ROWS */
+.dashboard-alert-card {
+  background: #302D28 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #554832 !important;
+  box-shadow: none !important;
+}
+
+.alert-content strong {
+  color: #FFF1E8 !important;
+}
+
+.alert-content p {
+  color: #C4B5A3 !important;
+}
+
+.alert-count {
+  background: #171717 !important;
+  color: #E0BB70 !important;
+  border: 1px solid #554832 !important;
+}
+
+/* Preserve alert meaning with coloured borders */
+.dashboard-alert-card.alert-critical {
+  border-left: 4px solid #EF5350 !important;
+}
+
+.dashboard-alert-card.alert-warning {
+  border-left: 4px solid #FFC46B !important;
+}
+
+.dashboard-alert-card.alert-info {
+  border-left: 4px solid #64B5F6 !important;
+}
+
+.dashboard-alert-card.alert-defect {
+  border-left: 4px solid #B39DDB !important;
+}
+
+/* Dashboard panel text */
+.dashboard-panel,
+.dashboard-panel h3,
+.panel-heading p,
+.readiness-description strong,
+.overview-row {
+  color: #FFF1E8 !important;
+}
+
+.readiness-description p {
+  color: #C4B5A3 !important;
+}
+
+/* AIRCRAFT REGISTRY - SUNSET GOLD THEME */
+
+/* Replace blue banner */
+.aircraft-registry-page .aircraft-hero {
+  background: linear-gradient(
+    115deg,
+    #171717 0%,
+    #29241E 60%,
+    #59452B 100%
+  ) !important;
+  border: 1px solid #806B43 !important;
+  color: #FFF1E8 !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.aircraft-registry-page .aircraft-hero h1,
+.aircraft-registry-page .aircraft-hero p,
+.aircraft-registry-page .aircraft-hero-label,
+.aircraft-registry-page .aircraft-hero-tag {
+  color: #FFF1E8 !important;
+}
+
+/* Total aircraft badge */
+.aircraft-registry-page .aircraft-total-card {
+  background: #302D28 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #D4AF62 !important;
+}
+
+.aircraft-registry-page .aircraft-total-card span,
+.aircraft-registry-page .aircraft-total-card h2 {
+  color: #E5C477 !important;
+}
+
+/* Registration form - dark instead of white */
+.aircraft-registry-page .aircraft-form-card {
+  background: #24211F !important;
+  border: 1px solid #655337 !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.25) !important;
+}
+
+/* Form headings and labels */
+.aircraft-registry-page .aircraft-form-card h2 {
+  color: #E5C477 !important;
+  border-left-color: #D4AF62 !important;
+}
+
+.aircraft-registry-page .aircraft-form-card p,
+.aircraft-registry-page .aircraft-form label {
+  color: #FFF1E8 !important;
+}
+
+/* Input fields */
+.aircraft-registry-page .aircraft-form-card input,
+.aircraft-registry-page .aircraft-form-card select {
+  background: #302D28 !important;
+  color: #FFF1E8 !important;
+  border: 1px solid #655337 !important;
+}
+
+.aircraft-registry-page .aircraft-form-card input::placeholder {
+  color: #B9AA96 !important;
+}
+
+.aircraft-registry-page .aircraft-form-card input:focus,
+.aircraft-registry-page .aircraft-form-card select:focus {
+  border-color: #D4AF62 !important;
+  box-shadow: 0 0 0 3px rgba(212,175,98,0.15) !important;
+}
+
+/* Registration button */
+.aircraft-registry-page .aircraft-register-btn {
+  background: linear-gradient(135deg, #E5C477, #B88B3D) !important;
+  color: #171717 !important;
+  border: none !important;
+}

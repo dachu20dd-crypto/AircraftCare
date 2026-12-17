@@ -1,0 +1,270 @@
+
+.audit-page {
+  padding: 28px;
+  background: #f3f7fc;
+  min-height: 100vh;
+  color: #1e293b;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.audit-page * {
+  box-sizing: border-box;
+}
+
+/* HEADER / HERO */
+.audit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #123b70, #2563a6);
+  padding: 32px;
+  border-radius: 18px;
+  color: #ffffff;
+  margin-bottom: 25px;
+}
+
+.audit-eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.audit-header h1 {
+  font-size: 30px;
+  margin: 12px 0;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.audit-header p {
+  color: #ffffff;
+  margin: 8px 0;
+}
+
+/* EXPORT BUTTON */
+.audit-export-btn {
+  padding: 14px 20px;
+  background: #ffffff;
+  color: #1d4ed8;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.audit-export-btn:hover {
+  background: #dbeafe;
+}
+
+/* REPORT INFO */
+.audit-report-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  border: 1px solid #e2e8f0;
+}
+
+.audit-report-info span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.audit-report-info strong {
+  font-size: 14px;
+  color: #1e293b;
+}
+
+/* SECTIONS */
+.audit-section {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.audit-section-heading {
+  margin-bottom: 22px;
+}
+
+.audit-section-heading h2 {
+  font-size: 20px;
+  color: #1e293b;
+  margin: 0 0 8px;
+}
+
+.audit-section-heading p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* STATS GRID */
+.audit-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.audit-three-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.audit-stat-card {
+  background: #f8fafc;
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.audit-stat-card span {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.audit-stat-card h2 {
+  font-size: 30px;
+  margin: 12px 0;
+  color: #1d4ed8;
+}
+
+.audit-stat-card small {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* STATUS COLORS */
+.audit-green {
+  color: #16a34a !important;
+}
+
+.audit-red {
+  color: #dc2626 !important;
+}
+
+.audit-orange {
+  color: #d97706 !important;
+}
+
+/* TABLE */
+.audit-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.audit-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.audit-table th {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 15px;
+  text-align: left;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.audit-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.audit-table td strong {
+  color: #1e293b;
+}
+
+/* STATUS BADGES */
+.audit-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #dbeafe;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+
+.audit-status.completed,
+.audit-status.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.audit-status.open,
+.audit-status.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.audit-status.in-progress {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* EMPTY STATE */
+.audit-empty {
+  text-align: center;
+  padding: 30px !important;
+  color: #94a3b8 !important;
+}
+
+/* FOOTER */
+.audit-footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+  padding: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .audit-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .audit-report-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .audit-page {
+    padding: 15px;
+  }
+
+  .audit-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .audit-header h1 {
+    font-size: 24px;
+  }
+
+  .audit-stats-grid,
+  .audit-three-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .audit-section {
+    padding: 18px;
+  }
+}
