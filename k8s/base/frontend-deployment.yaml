@@ -1,0 +1,27 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: aircraftcare-frontend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: aircraftcare-frontend
+
+  template:
+    metadata:
+      labels:
+        app: aircraftcare-frontend
+
+    spec:
+      containers:
+        - name: frontend
+
+          image: YOUR_DOCKERHUB_USERNAME/aircraftcare-frontend:latest
+
+          ports:
+            - containerPort: 80

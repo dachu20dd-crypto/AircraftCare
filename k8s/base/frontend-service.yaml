@@ -1,0 +1,17 @@
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: aircraftcare-frontend-service
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: aircraftcare-frontend
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

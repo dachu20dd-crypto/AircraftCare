@@ -1,0 +1,31 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: aircraftcare-gateway
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: aircraftcare-gateway
+
+  template:
+    metadata:
+      labels:
+        app: aircraftcare-gateway
+
+    spec:
+      containers:
+        - name: gateway
+
+          image: YOUR_DOCKERHUB_USERNAME/aircraftcare-gateway:latest
+
+          ports:
+            - containerPort: 5000
+
+          env:
+            - name: BACKEND_URL
+              value: "http://aircraftcare-backend-service:8081"
