@@ -11,7 +11,8 @@ app.use(cors());
 app.use(express.json());
 
 // Spring Boot backend URL
-const SPRING_URL = process.env.SPRING_URL || "http://localhost:8081";
+const SPRING_URL =
+  process.env.SPRING_URL || "http://localhost:8081";
 
 // ================= HEALTH CHECK =================
 
@@ -22,14 +23,31 @@ app.get("/", (req, res) => {
   });
 });
 
-// Common error handler
+// ================= COMMON ERROR HANDLER =================
+
 const handleError = (res, message, error) => {
   console.error(message, error.message);
+
   res.status(error.response?.status || 500).json({
     message,
     error: error.response?.data || error.message
   });
 };
+
+// ================= AUTHENTICATION =================
+
+app.post("/api/auth/login", async (req, res) => {
+  try {
+    const response = await axios.post(
+      `${SPRING_URL}/api/auth/login`,
+      req.body
+    );
+
+    res.json(response.data);
+  } catch (error) {
+    handleError(res, "Login failed", error);
+  }
+});
 
 // ================= AIRCRAFT REGISTRY =================
 
@@ -303,6 +321,6 @@ app.delete("/api/inspections/:id", async (req, res) => {
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`AircraSftCare Gateway running on port ${PORT}`);
+  console.log(`AircraftCare Gateway running on port ${PORT}`);
   console.log(`Spring Boot URL: ${SPRING_URL}`);
 });
