@@ -12,7 +12,8 @@ interface LoginProps {
   }) => void;
 }
 
-const API_URL = "https://aircraftcare-gateway.onrender.com";
+// Local Node.js API Gateway
+const API_URL = "http://localhost:5000";
 
 function Login({ onLogin }: LoginProps) {
   const [username, setUsername] = useState("");
@@ -42,12 +43,15 @@ function Login({ onLogin }: LoginProps) {
       );
 
       onLogin(response.data);
+
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         if (err.response?.status === 401) {
           setError("Invalid username or password.");
         } else if (!err.response) {
-          setError("Unable to connect to the server. Please try again.");
+          setError(
+            "Unable to connect to the server. Please try again."
+          );
         } else {
           setError(
             `Login failed (${err.response.status}). Please try again.`
@@ -95,10 +99,12 @@ function Login({ onLogin }: LoginProps) {
             <span>✦</span>
             Advanced Fleet Management
           </div>
+
           <div className="sunset-feature">
             <span>✦</span>
             Real-Time Maintenance Monitoring
           </div>
+
           <div className="sunset-feature">
             <span>✦</span>
             Inspection & Flight Readiness
@@ -112,7 +118,9 @@ function Login({ onLogin }: LoginProps) {
 
       <section className="sunset-login-side">
         <div className="sunset-login-card">
-          <div className="sunset-mobile-logo">✈ AIRCRAFTCARE</div>
+          <div className="sunset-mobile-logo">
+            ✈ AIRCRAFTCARE
+          </div>
 
           <div className="sunset-login-icon">✈</div>
 
@@ -131,6 +139,7 @@ function Login({ onLogin }: LoginProps) {
 
             <div className="sunset-input-group">
               <span>♙</span>
+
               <input
                 id="username"
                 type="text"
@@ -146,6 +155,7 @@ function Login({ onLogin }: LoginProps) {
 
             <div className="sunset-input-group">
               <span>♙</span>
+
               <input
                 id="password"
                 type={showPassword ? "text" : "password"}
@@ -160,7 +170,9 @@ function Login({ onLogin }: LoginProps) {
                 type="button"
                 className="sunset-password-toggle"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={
+                  showPassword ? "Hide password" : "Show password"
+                }
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
