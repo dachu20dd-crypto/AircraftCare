@@ -40,22 +40,50 @@ const menuItems = [
 
 const rolePermissions: Record<string, string[]> = {
   ADMIN: [
-    "/", "/aircraft", "/components", "/maintenance",
-    "/defects", "/inspections", "/readiness", "/audit",
+    "/",
+    "/aircraft",
+    "/components",
+    "/maintenance",
+    "/defects",
+    "/inspections",
+    "/readiness",
+    "/audit",
   ],
 
   ENGINEER: [
-    "/", "/aircraft", "/components", "/maintenance",
-    "/defects", "/readiness",
+    "/",
+    "/aircraft",
+    "/components",
+    "/maintenance",
+    "/defects",
+    "/readiness",
+  ],
+
+  INSPECTOR: [
+    "/",
+    "/aircraft",
+    "/components",
+    "/maintenance",
+    "/defects",
+    "/inspections",
+    "/readiness",
   ],
 
   INSPECTION_OFFICER: [
-    "/", "/aircraft", "/components", "/maintenance",
-    "/defects", "/inspections", "/readiness",
+    "/",
+    "/aircraft",
+    "/components",
+    "/maintenance",
+    "/defects",
+    "/inspections",
+    "/readiness",
   ],
 
   OPERATIONS: [
-    "/", "/aircraft", "/readiness", "/audit",
+    "/",
+    "/aircraft",
+    "/readiness",
+    "/audit",
   ],
 };
 
@@ -66,7 +94,8 @@ interface SidebarProps {
 }
 
 function Sidebar({ role, isOpen, onNavigate }: SidebarProps) {
-  const allowedPaths = rolePermissions[role] || [];
+  const normalizedRole = role.trim().toUpperCase();
+  const allowedPaths = rolePermissions[normalizedRole] || [];
 
   return (
     <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
@@ -122,7 +151,10 @@ function App() {
   const [user, setUser] = useState<User | null>(() => {
     try {
       const savedUser = localStorage.getItem("aircraftcare_user");
-      return savedUser ? JSON.parse(savedUser) as User : null;
+
+      return savedUser
+        ? (JSON.parse(savedUser) as User)
+        : null;
     } catch {
       localStorage.removeItem("aircraftcare_user");
       return null;
@@ -131,167 +163,172 @@ function App() {
 
   const handleLogin = (userData: User) => {
     setUser(userData);
-    localStorage.setItem("aircraftcare_user", JSON.stringify(userData));
+    localStorage.setItem(
+      "aircraftcare_user",
+      JSON.stringify(userData)
+    );
   };
 
   const handleLogout = () => {
     localStorage.removeItem("aircraftcare_user");
     setUser(null);
+    setMobileMenuOpen(false);
   };
 
+  const normalizedRole = user?.role?.trim().toUpperCase() || "";
+
   const allowedPaths = user
-    ? rolePermissions[user.role] || []
+    ? rolePermissions[normalizedRole] || []
     : [];
 
-  if (!user) {
-    return (
-      <BrowserRouter>
+  return (
+    <BrowserRouter>
+      {!user ? (
         <Routes>
           <Route
             path="*"
             element={<Login onLogin={handleLogin} />}
           />
         </Routes>
-      </BrowserRouter>
-    );
-  }
-
-  return (
-    <BrowserRouter>
-      <div className={`app-layout ${mobileMenuOpen ? "mobile-menu-active" : ""}`}>
-
-        <Sidebar
-          role={user.role}
-          isOpen={mobileMenuOpen}
-          onNavigate={() => setMobileMenuOpen(false)}
-        />
-
-        {mobileMenuOpen && (
-          <button
-            className="sidebar-overlay"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-label="Close navigation menu"
+      ) : (
+        <div
+          className={`app-layout ${
+            mobileMenuOpen ? "mobile-menu-active" : ""
+          }`}
+        >
+          <Sidebar
+            role={user.role}
+            isOpen={mobileMenuOpen}
+            onNavigate={() => setMobileMenuOpen(false)}
           />
-        )}
 
-        <main className="main-content">
+          {mobileMenuOpen && (
+            <button
+              className="sidebar-overlay"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close navigation menu"
+            />
+          )}
 
-          <header className="topbar">
+          <main className="main-content">
+            <header className="topbar">
+              <div className="topbar-left">
+                <button
+                  className="mobile-menu-button"
+                  onClick={() =>
+                    setMobileMenuOpen(!mobileMenuOpen)
+                  }
+                  aria-label="Toggle navigation menu"
+                  aria-expanded={mobileMenuOpen}
+                >
+                  {mobileMenuOpen ? "✕" : "☰"}
+                </button>
 
-            <div className="topbar-left">
-              <button
-                className="mobile-menu-button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle navigation menu"
-                aria-expanded={mobileMenuOpen}
-              >
-                {mobileMenuOpen ? "✕" : "☰"}
-              </button>
-
-              <div>
-                <h2>AircraftCare</h2>
-                <p>Engineering & Operational Management</p>
+                <div>
+                  <h2>AircraftCare</h2>
+                  <p>Engineering & Operational Management</p>
+                </div>
               </div>
+
+              <div className="user-profile">
+                <div className="avatar">
+                  {user.username.substring(0, 2).toUpperCase()}
+                </div>
+
+                <div className="user-details">
+                  <strong>{user.username}</strong>
+                  <p>{normalizedRole.replaceAll("_", " ")}</p>
+                </div>
+
+                <button onClick={handleLogout}>
+                  Logout
+                </button>
+              </div>
+            </header>
+
+            <div className="page-content">
+              <Routes>
+                <Route
+                  path="/"
+                  element={
+                    allowedPaths.includes("/")
+                      ? <Dashboard />
+                      : <Navigate to="/" replace />
+                  }
+                />
+
+                <Route
+                  path="/aircraft"
+                  element={
+                    allowedPaths.includes("/aircraft")
+                      ? <AircraftRegistry />
+                      : <Navigate to="/" replace />
+                  }
+                />
+
+                <Route
+                  path="/components"
+                  element={
+                    allowedPaths.includes("/components")
+                      ? <ComponentTracking />
+                      : <Navigate to="/" replace />
+                  }
+                />
+
+                <Route
+                  path="/maintenance"
+                  element={
+                    allowedPaths.includes("/maintenance")
+                      ? <MaintenanceOrders />
+                      : <Navigate to="/" replace />
+                  }
+                />
+
+                <Route
+                  path="/defects"
+                  element={
+                    allowedPaths.includes("/defects")
+                      ? <DefectReporting />
+                      : <Navigate to="/" replace />
+                  }
+                />
+
+                <Route
+                  path="/inspections"
+                  element={
+                    allowedPaths.includes("/inspections")
+                      ? <InspectionApproval />
+                      : <Navigate to="/" replace />
+                  }
+                />
+
+                <Route
+                  path="/readiness"
+                  element={
+                    allowedPaths.includes("/readiness")
+                      ? <FlightReadiness />
+                      : <Navigate to="/" replace />
+                  }
+                />
+
+                <Route
+                  path="/audit"
+                  element={
+                    allowedPaths.includes("/audit")
+                      ? <AuditReports />
+                      : <Navigate to="/" replace />
+                  }
+                />
+
+                <Route
+                  path="*"
+                  element={<Navigate to="/" replace />}
+                />
+              </Routes>
             </div>
-
-            <div className="user-profile">
-              <div className="avatar">
-                {user.username.substring(0, 2).toUpperCase()}
-              </div>
-
-              <div className="user-details">
-                <strong>{user.username}</strong>
-                <p>{user.role.replaceAll("_", " ")}</p>
-              </div>
-
-              <button onClick={handleLogout}>Logout</button>
-            </div>
-
-          </header>
-
-          <div className="page-content">
-            <Routes>
-              <Route
-                path="/"
-                element={
-                  allowedPaths.includes("/")
-                    ? <Dashboard />
-                    : <Navigate to="/" replace />
-                }
-              />
-
-              <Route
-                path="/aircraft"
-                element={
-                  allowedPaths.includes("/aircraft")
-                    ? <AircraftRegistry />
-                    : <Navigate to="/" replace />
-                }
-              />
-
-              <Route
-                path="/components"
-                element={
-                  allowedPaths.includes("/components")
-                    ? <ComponentTracking />
-                    : <Navigate to="/" replace />
-                }
-              />
-
-              <Route
-                path="/maintenance"
-                element={
-                  allowedPaths.includes("/maintenance")
-                    ? <MaintenanceOrders />
-                    : <Navigate to="/" replace />
-                }
-              />
-
-              <Route
-                path="/defects"
-                element={
-                  allowedPaths.includes("/defects")
-                    ? <DefectReporting />
-                    : <Navigate to="/" replace />
-                }
-              />
-
-              <Route
-                path="/inspections"
-                element={
-                  allowedPaths.includes("/inspections")
-                    ? <InspectionApproval />
-                    : <Navigate to="/" replace />
-                }
-              />
-
-              <Route
-                path="/readiness"
-                element={
-                  allowedPaths.includes("/readiness")
-                    ? <FlightReadiness />
-                    : <Navigate to="/" replace />
-                }
-              />
-
-              <Route
-                path="/audit"
-                element={
-                  allowedPaths.includes("/audit")
-                    ? <AuditReports />
-                    : <Navigate to="/" replace />
-                }
-              />
-
-              <Route
-                path="*"
-                element={<Navigate to="/" replace />}
-              />
-            </Routes>
-          </div>
-
-        </main>
-      </div>
+          </main>
+        </div>
+      )}
     </BrowserRouter>
   );
 }
