@@ -1,7 +1,7 @@
-
 import axios from "axios";
 
-const API_URL = "https://aircraftcare-gateway.onrender.com/api/aircraft";
+const API_URL =
+  "https://aircraftcare-gateway.onrender.com/api/aircraft";
 
 export interface Aircraft {
   id: string;
@@ -14,21 +14,18 @@ export interface Aircraft {
   status: "READY" | "MAINTENANCE" | "NOT_READY";
 }
 
-// Fetch all aircraft
 export const getAllAircraft = async (): Promise<Aircraft[]> => {
-  const response = await axios.get(API_URL);
+  const response = await axios.get<Aircraft[]>(API_URL);
   return response.data;
 };
 
-// Register aircraft
 export const addAircraft = async (
   aircraft: Aircraft
 ): Promise<Aircraft> => {
-  const response = await axios.post(API_URL, aircraft);
+  const response = await axios.post<Aircraft>(API_URL, aircraft);
   return response.data;
 };
 
-// Delete aircraft
 export const deleteAircraft = async (id: string): Promise<void> => {
   await axios.delete(`${API_URL}/${id}`);
 };
