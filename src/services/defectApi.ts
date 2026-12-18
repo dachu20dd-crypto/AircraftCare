@@ -2,7 +2,7 @@
 import axios from "axios";
 import type { DefectReport } from "../types";
 
-const API_URL = "http://localhost:5000/api/defects";
+const API_URL = "https://aircraftcare-gateway.onrender.com/api/defects";
 
 export const getAllDefects = async (): Promise<DefectReport[]> => {
   const response = await axios.get<DefectReport[]>(API_URL);

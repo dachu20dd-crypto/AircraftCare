@@ -99,10 +99,10 @@ export default function FlightReadiness() {
           defectResponse,
           componentResponse,
         ] = await Promise.all([
-          axios.get<Aircraft[]>("http://localhost:5000/api/aircraft"),
-          axios.get<WorkOrder[]>("http://localhost:5000/api/work-orders"),
-          axios.get<Defect[]>("http://localhost:5000/api/defects"),
-          axios.get<ComponentRecord[]>("http://localhost:5000/api/components"),
+          axios.get<Aircraft[]>("https://aircraftcare-gateway.onrender.com/api/aircraft"),
+          axios.get<WorkOrder[]>("https://aircraftcare-gateway.onrender.com/api/work-orders"),
+          axios.get<Defect[]>("https://aircraftcare-gateway.onrender.com/api/defects"),
+          axios.get<ComponentRecord[]>("https://aircraftcare-gateway.onrender.com/api/components"),
         ]);
 
         setAircraftList(aircraftResponse.data);

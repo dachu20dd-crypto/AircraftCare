@@ -2,7 +2,7 @@
 import axios from "axios";
 import type { InspectionRecord } from "../types";
 
-const API_URL = "http://localhost:5000/api/inspections";
+const API_URL = "https://aircraftcare-gateway.onrender.com/api/inspections";
 
 // Get all inspections
 export const getAllInspections = async (): Promise<InspectionRecord[]> => {

@@ -98,7 +98,7 @@ function MaintenanceOrders() {
     const loadAircraft = async () => {
       try {
         const response = await axios.get<Aircraft[]>(
-          "http://localhost:5000/api/aircraft"
+          "https://aircraftcare-gateway.onrender.com/api/aircraft"
         );
 
         setAircraftList(response.data);

@@ -1,7 +1,7 @@
 
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/work-orders";
+const API_URL = "https://aircraftcare-gateway.onrender.com/api/work-orders";
 
 export interface MaintenanceWorkOrder {
   id: string;

@@ -84,16 +84,16 @@ export default function AuditReports() {
           componentResponse,
         ] = await Promise.all([
           axios.get<Aircraft[]>(
-            "http://localhost:5000/api/aircraft"
+            "https://aircraftcare-gateway.onrender.com/api/aircraft"
           ),
           axios.get<WorkOrder[]>(
-            "http://localhost:5000/api/work-orders"
+            "https://aircraftcare-gateway.onrender.com/api/work-orders"
           ),
           axios.get<Defect[]>(
-            "http://localhost:5000/api/defects"
+            "https://aircraftcare-gateway.onrender.com/api/defects"
           ),
           axios.get<ComponentRecord[]>(
-            "http://localhost:5000/api/components"
+            "https://aircraftcare-gateway.onrender.com/api/components"
           ),
         ]);
 

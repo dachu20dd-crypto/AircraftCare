@@ -12,7 +12,7 @@ import {
   deleteDefect,
 } from "../services/defectApi";
 
-const AIRCRAFT_URL = "http://localhost:5000/api/aircraft";
+const AIRCRAFT_URL = "https://aircraftcare-gateway.onrender.com/api/aircraft";
 
 const DefectReporting = () => {
   const [aircraftList, setAircraftList] = useState<Aircraft[]>([]);
