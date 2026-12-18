@@ -12,8 +12,8 @@ interface LoginProps {
   }) => void;
 }
 
-// Local Node.js API Gateway
-const API_URL = "http://localhost:5000";
+// Production Node.js API Gateway
+const API_URL = "https://aircraftcare-gateway.onrender.com";
 
 function Login({ onLogin }: LoginProps) {
   const [username, setUsername] = useState("");
