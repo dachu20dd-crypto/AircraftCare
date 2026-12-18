@@ -5,10 +5,31 @@ const cors = require("cors");
 
 const app = express();
 
+// ================= MIDDLEWARE =================
+
 app.use(cors());
 app.use(express.json());
 
-const SPRING_URL = "http://localhost:8081";
+// Spring Boot backend URL
+const SPRING_URL = process.env.SPRING_URL || "http://localhost:8081";
+
+// ================= HEALTH CHECK =================
+
+app.get("/", (req, res) => {
+  res.json({
+    message: "AircraftCare Gateway is running successfully!",
+    status: "ACTIVE"
+  });
+});
+
+// Common error handler
+const handleError = (res, message, error) => {
+  console.error(message, error.message);
+  res.status(error.response?.status || 500).json({
+    message,
+    error: error.response?.data || error.message
+  });
+};
 
 // ================= AIRCRAFT REGISTRY =================
 
@@ -17,7 +38,7 @@ app.get("/api/aircraft", async (req, res) => {
     const response = await axios.get(`${SPRING_URL}/api/aircraft`);
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Aircraft fetch failed" });
+    handleError(res, "Aircraft fetch failed", error);
   }
 });
 
@@ -28,7 +49,7 @@ app.get("/api/aircraft/:id", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Aircraft fetch failed" });
+    handleError(res, "Aircraft fetch failed", error);
   }
 });
 
@@ -40,16 +61,16 @@ app.post("/api/aircraft", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Aircraft creation failed" });
+    handleError(res, "Aircraft creation failed", error);
   }
 });
 
 app.delete("/api/aircraft/:id", async (req, res) => {
   try {
     await axios.delete(`${SPRING_URL}/api/aircraft/${req.params.id}`);
-    res.json({ message: "Aircraft deleted" });
+    res.json({ message: "Aircraft deleted successfully" });
   } catch (error) {
-    res.status(500).json({ message: "Aircraft deletion failed" });
+    handleError(res, "Aircraft deletion failed", error);
   }
 });
 
@@ -60,7 +81,7 @@ app.get("/api/components", async (req, res) => {
     const response = await axios.get(`${SPRING_URL}/api/components`);
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Components fetch failed" });
+    handleError(res, "Components fetch failed", error);
   }
 });
 
@@ -71,7 +92,7 @@ app.get("/api/components/:id", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Component fetch failed" });
+    handleError(res, "Component fetch failed", error);
   }
 });
 
@@ -83,7 +104,7 @@ app.post("/api/components", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Component creation failed" });
+    handleError(res, "Component creation failed", error);
   }
 });
 
@@ -95,16 +116,16 @@ app.put("/api/components/:id", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Component update failed" });
+    handleError(res, "Component update failed", error);
   }
 });
 
 app.delete("/api/components/:id", async (req, res) => {
   try {
     await axios.delete(`${SPRING_URL}/api/components/${req.params.id}`);
-    res.json({ message: "Component deleted" });
+    res.json({ message: "Component deleted successfully" });
   } catch (error) {
-    res.status(500).json({ message: "Component deletion failed" });
+    handleError(res, "Component deletion failed", error);
   }
 });
 
@@ -115,7 +136,7 @@ app.get("/api/work-orders", async (req, res) => {
     const response = await axios.get(`${SPRING_URL}/api/work-orders`);
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Work orders fetch failed" });
+    handleError(res, "Work orders fetch failed", error);
   }
 });
 
@@ -126,7 +147,7 @@ app.get("/api/work-orders/:id", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Work order fetch failed" });
+    handleError(res, "Work order fetch failed", error);
   }
 });
 
@@ -138,7 +159,7 @@ app.post("/api/work-orders", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Work order creation failed" });
+    handleError(res, "Work order creation failed", error);
   }
 });
 
@@ -150,7 +171,7 @@ app.put("/api/work-orders/:id", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Work order update failed" });
+    handleError(res, "Work order update failed", error);
   }
 });
 
@@ -159,9 +180,9 @@ app.delete("/api/work-orders/:id", async (req, res) => {
     await axios.delete(
       `${SPRING_URL}/api/work-orders/${req.params.id}`
     );
-    res.json({ message: "Work order deleted" });
+    res.json({ message: "Work order deleted successfully" });
   } catch (error) {
-    res.status(500).json({ message: "Work order deletion failed" });
+    handleError(res, "Work order deletion failed", error);
   }
 });
 
@@ -172,7 +193,7 @@ app.get("/api/defects", async (req, res) => {
     const response = await axios.get(`${SPRING_URL}/api/defects`);
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Defects fetch failed" });
+    handleError(res, "Defects fetch failed", error);
   }
 });
 
@@ -183,7 +204,7 @@ app.get("/api/defects/:id", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Defect fetch failed" });
+    handleError(res, "Defect fetch failed", error);
   }
 });
 
@@ -195,7 +216,7 @@ app.post("/api/defects", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Defect creation failed" });
+    handleError(res, "Defect creation failed", error);
   }
 });
 
@@ -207,36 +228,30 @@ app.put("/api/defects/:id", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Defect update failed" });
+    handleError(res, "Defect update failed", error);
   }
 });
 
 app.delete("/api/defects/:id", async (req, res) => {
   try {
-    await axios.delete(
-      `${SPRING_URL}/api/defects/${req.params.id}`
-    );
+    await axios.delete(`${SPRING_URL}/api/defects/${req.params.id}`);
     res.json({ message: "Defect deleted successfully" });
   } catch (error) {
-    res.status(500).json({ message: "Defect deletion failed" });
+    handleError(res, "Defect deletion failed", error);
   }
 });
 
 // ================= INSPECTION & APPROVAL =================
 
-// Get all inspection records
 app.get("/api/inspections", async (req, res) => {
   try {
-    const response = await axios.get(
-      `${SPRING_URL}/api/inspections`
-    );
+    const response = await axios.get(`${SPRING_URL}/api/inspections`);
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Inspections fetch failed" });
+    handleError(res, "Inspections fetch failed", error);
   }
 });
 
-// Get inspection by ID
 app.get("/api/inspections/:id", async (req, res) => {
   try {
     const response = await axios.get(
@@ -244,11 +259,10 @@ app.get("/api/inspections/:id", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Inspection fetch failed" });
+    handleError(res, "Inspection fetch failed", error);
   }
 });
 
-// Create inspection record
 app.post("/api/inspections", async (req, res) => {
   try {
     const response = await axios.post(
@@ -257,11 +271,10 @@ app.post("/api/inspections", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Inspection creation failed" });
+    handleError(res, "Inspection creation failed", error);
   }
 });
 
-// Update inspection record
 app.put("/api/inspections/:id", async (req, res) => {
   try {
     const response = await axios.put(
@@ -270,11 +283,10 @@ app.put("/api/inspections/:id", async (req, res) => {
     );
     res.json(response.data);
   } catch (error) {
-    res.status(500).json({ message: "Inspection update failed" });
+    handleError(res, "Inspection update failed", error);
   }
 });
 
-// Delete inspection record
 app.delete("/api/inspections/:id", async (req, res) => {
   try {
     await axios.delete(
@@ -282,12 +294,15 @@ app.delete("/api/inspections/:id", async (req, res) => {
     );
     res.json({ message: "Inspection deleted successfully" });
   } catch (error) {
-    res.status(500).json({ message: "Inspection deletion failed" });
+    handleError(res, "Inspection deletion failed", error);
   }
 });
 
 // ================= START GATEWAY =================
 
-app.listen(5000, () => {
-  console.log("AircraftCare Gateway running on port 5000");
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`AircraftCare Gateway running on port ${PORT}`);
+  console.log(`Spring Boot URL: ${SPRING_URL}`);
 });
