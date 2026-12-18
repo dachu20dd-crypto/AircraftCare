@@ -12,6 +12,8 @@ interface LoginProps {
   }) => void;
 }
 
+const API_URL = "https://aircraftcare-gateway.onrender.com";
+
 function Login({ onLogin }: LoginProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -26,13 +28,34 @@ function Login({ onLogin }: LoginProps) {
 
     try {
       const response = await axios.post(
-        "http://localhost:8081/api/auth/login",
-        { username, password }
+        `${API_URL}/api/auth/login`,
+        {
+          username: username.trim(),
+          password
+        },
+        {
+          headers: {
+            "Content-Type": "application/json"
+          },
+          timeout: 30000
+        }
       );
 
       onLogin(response.data);
-    } catch {
-      setError("Invalid username or password. Please try again.");
+    } catch (err: unknown) {
+      if (axios.isAxiosError(err)) {
+        if (err.response?.status === 401) {
+          setError("Invalid username or password.");
+        } else if (!err.response) {
+          setError("Unable to connect to the server. Please try again.");
+        } else {
+          setError(
+            `Login failed (${err.response.status}). Please try again.`
+          );
+        }
+      } else {
+        setError("Something went wrong. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
