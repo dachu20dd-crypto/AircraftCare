@@ -7,7 +7,16 @@ const app = express();
 
 // ================= MIDDLEWARE =================
 
-app.use(cors());
+const corsOptions = {
+  origin: [
+    "https://aircraft-care.vercel.app",
+    "http://localhost:5173"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // Spring Boot backend URL
@@ -85,7 +94,9 @@ app.post("/api/aircraft", async (req, res) => {
 
 app.delete("/api/aircraft/:id", async (req, res) => {
   try {
-    await axios.delete(`${SPRING_URL}/api/aircraft/${req.params.id}`);
+    await axios.delete(
+      `${SPRING_URL}/api/aircraft/${req.params.id}`
+    );
     res.json({ message: "Aircraft deleted successfully" });
   } catch (error) {
     handleError(res, "Aircraft deletion failed", error);
@@ -140,7 +151,9 @@ app.put("/api/components/:id", async (req, res) => {
 
 app.delete("/api/components/:id", async (req, res) => {
   try {
-    await axios.delete(`${SPRING_URL}/api/components/${req.params.id}`);
+    await axios.delete(
+      `${SPRING_URL}/api/components/${req.params.id}`
+    );
     res.json({ message: "Component deleted successfully" });
   } catch (error) {
     handleError(res, "Component deletion failed", error);
